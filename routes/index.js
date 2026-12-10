@@ -1,31 +1,11 @@
-var express = require('express');
-var router = express.Router();
-var node
+const express = require('express');
+const pessoas = require('../data/pessoas');
 
-/* GET home page. */
-router.get('/', function(req, res, next) {
-  res.render('index', {
-    title: 'Pagina Inicial',
-    nav: [{
-        id: '1',
-        nome: 'pedro',
-        sobreme: 'meida',
-        apelido: 'pedrinho'
-      },
-      {
-        id: '2',
-        nome: 'marco',
-        sobreme: 'antonio',
-        apelido: 'marco'
-      },
-      {
-        id: '3',
-        nome: 'mathias',
-        sobreme: 'gonsalves',
-        apelido: 'gon'
-      },
-    ]
-  });
+const router = express.Router();
+
+// Página inicial
+router.get('/', (req, res) => {
+  res.render('index', { title: 'Pagina Inicial', pessoas });
 });
 
 module.exports = router;

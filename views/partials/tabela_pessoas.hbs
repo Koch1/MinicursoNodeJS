@@ -1,0 +1,25 @@
+<table class="table table-hover">
+  <thead>
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">Nome</th>
+      <th scope="col">Sobrenome</th>
+      <th scope="col">Apelido</th>
+      <th scope="col">#</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{#each pessoas}}
+    <tr>
+      <th scope="row">{{id}}</th>
+      <td>{{nome}}</td>
+      <td>{{sobrenome}}</td>
+      <td>{{apelido}}</td>
+      <td>
+        <button type="button" class="btn btn-warning" onclick="abrirEdicao({{id}});">Editar</button>
+        <button type="button" class="btn btn-danger">Deletar</button>
+      </td>
+    </tr>
+    {{/each}}
+  </tbody>
+</table>
