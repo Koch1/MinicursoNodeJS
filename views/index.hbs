@@ -1,109 +1,11 @@
 <div class="container">
   <h1>{{title}}</h1>
   <p>Welcome to {{title}}</p>
-  <button type="button" class="btn btn-primary" onclick="modal('modal1', 'cadastrar', 0);">Cadastro Modal</button>
+  <button type="button" class="btn btn-primary" onclick="abrirCadastro();">Cadastro Modal</button>
 
-
-  <table class="table table-hover">
-    <thead>
-      <tr>
-        <th scope="col">#</th>
-        <th scope="col">Nome</th>
-        <th scope="col">Sobrenome</th>
-        <th scope="col">Apelido</th>
-        <th scope="col">#</th>
-      </tr>
-    </thead>
-    <tbody>
-      {{#each nav}}
-      <tr>
-        <th scope="row">{{id}}</th>
-        <td>{{nome}}</td>
-        <td>{{sobreme}}</td>
-        <td>{{apelido}}</td>
-        <td><button type="button" class="btn btn-warning"  onclick="modal('modal1', 'editar', {{id}});">Editar</button><button type="button" class="btn btn-danger">Deletar</button></td>
-      </tr>
-      {{~/each}}
-
-<!--
-
-      <tr>
-        <th scope="row">1</th>
-        <td>Mark</td>
-        <td>Otto</td>
-        <td>mdo</td>
-      </tr>
-      <tr>
-        <th scope="row">2</th>
-        <td>Jacob</td>
-        <td>Thornton</td>
-        <td>fat</td>
-      </tr>
-      <tr>
-        <th scope="row">3</th>
-        <td colspan="2">Larry the Bird</td>
-        <td>twitter</td>
-      </tr> -->
-    </tbody>
-  </table>
+  {{> tabela_pessoas}}
 </div>
 
-<!-- modal -->
-<div class="modal fade bd-example-modal" id="minhaModal" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="textCadastro">FCadastro</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <div class="modal-body " >
+{{> modal_pessoa}}
 
-        <form class="form-horizontal ">
-            <!-- Text input-->
-            <div class="form-group">
-              <label for="nome">Nome</label>
-                <input id="nome" name="nome" type="text" placeholder="Ex: Pedro" class="form-control " required="">
-            </div>
-            <!-- Text input-->
-            <div class="form-group">
-              <label for="sobrenome">Sobrenome</label>
-                <input id="sobrenome" name="sobrenome" type="text" placeholder="Ex: Sousa" class="form-control " required="">
-            </div>
-            <!-- Text input-->
-            <div class="form-group">
-              <label  for="apelido">Apelido</label>
-                <input id="apelido" name="apelido" type="text" placeholder="Ex: pedrinho" class="form-control" required="">
-            </div>
-        </form>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
-        <button type="button" class="btn btn-primary">Salvar mudanças</button>
-      </div>
-    </div>
-  </div>
-</div>
-<script>
-  function modal(modal, operacao, valor){
-    if(modal=="modal1"){
-      if(operacao=='cadastrar'){
-        document.getElementById('textCadastro').innerText ="Cadastrar nova Pessoa";
-        $('#minhaModal').modal('toggle')
-        document.getElementById('nome').value="";
-        document.getElementById('sobrenome').value="";
-        document.getElementById('apelido').value="";
-      }
-      if(operacao=='editar'){
-        document.getElementById('textCadastro').innerText ="Editar #"+valor;
-        $('#minhaModal').modal('toggle');
-        document.getElementById('nome').value="Editar";
-        document.getElementById('sobrenome').value="Editar";
-        document.getElementById('apelido').value="Editar";
-
-
-      }
-    }
-  }
-</script>
+<script src="/javascripts/pessoas.js"></script>
